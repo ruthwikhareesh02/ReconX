@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ title }}</title>
+
+    <style>
+        body {
+            background-color: #0f172a;
+            color: white;
+            font-family: Arial;
+            text-align: center;
+        }
+
+        h1 {
+            color: #38bdf8;
+        }
+
+        .container {
+            background: #1e293b;
+            padding: 20px;
+            margin: 20px auto;
+            width: 60%;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+        }
+
+        input {
+            padding: 10px;
+            width: 60%;
+            border-radius: 5px;
+            border: none;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #38bdf8;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0ea5e9;
+        }
+
+        ul {
+            text-align: left;
+        }
+
+        .present { color: #22c55e; }
+        .missing { color: #ef4444; }
+
+        .low { color: #22c55e; }
+        .medium { color: #eab308; }
+        .high { color: #ef4444; }
+
+        a {
+            color: #38bdf8;
+            text-decoration: none;
+        }
+
+        #loader {
+            display: none;
+            margin-top: 100px;
+        }
+
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 6px solid #1e293b;
+            border-top: 6px solid #38bdf8;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: auto;
+        }
+
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>ReconX - Web Recon Tool</h1>
+
+<div id="loader">
+    <div class="spinner"></div>
+    <h2>🔍 Scanning Target...</h2>
+</div>
+
+<div id="content">
+
+<div class="container">
+
+<form method="POST">
+    <input type="text" name="target" placeholder="Enter Website (example.com)" required>
+    <button type="submit">Scan</button>
+</form>
+
+<br>
+<a href="/history">📜 View Scan History</a> |
+<a href="/logout">🚪 Logout</a>
+
+{% if ip %}
+    <h3>🌐 Target IP: {{ ip }}</h3>
+{% endif %}
+
+{% if ports %}
+<h3>🔌 Port Scan</h3>
+<ul>
+{% for port, status in ports.items() %}
+    <li>{{ port }} : {{ status }}</li>
+{% endfor %}
+</ul>
+{% endif %}
+
+{% if headers %}
+    <h3>🔐 Security Headers</h3>
+    <ul>
+    {% for header, status in headers.items() %}
+        <li class="{{ 'present' if 'Present' in status else 'missing' }}">
+            {{ header }} : {{ status }}
+        </li>
+    {% endfor %}
+    </ul>
+{% endif %}
+
+{% if risk_level %}
+    <h2 class="{% if 'Low' in risk_level %}low{% elif 'Medium' in risk_level %}medium{% else %}high{% endif %}">
+        ⚠ Overall Risk Level: {{ risk_level }}
+    </h2>
+{% endif %}
+
+{% if sqli %}
+<h3>💉 SQL Injection Check</h3>
+<p>{{ sqli }}</p>
+{% endif %}
+
+</div>
+
+</div>
+
+<script>
+    const form = document.querySelector("form");
+    const loader = document.getElementById("loader");
+    const content = document.getElementById("content");
+
+    form.addEventListener("submit", function() {
+        content.style.display = "none";
+        loader.style.display = "block";
+    });
+</script>
+
+</body>
+</html>

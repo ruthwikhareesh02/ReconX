@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>History</title>
+
+    <style>
+        body {
+            background-color: #0f172a;
+            color: white;
+            font-family: Arial;
+            text-align: center;
+        }
+
+        table {
+            margin: auto;
+            border-collapse: collapse;
+            width: 70%;
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid #334155;
+        }
+
+        th {
+            background: #1e293b;
+        }
+
+        tr:nth-child(even) {
+            background: #1e293b;
+        }
+
+        a {
+            color: #38bdf8;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<h2>📜 Scan History</h2>
+
+<table>
+    <tr>
+        <th>Website</th>
+        <th>IP</th>
+        <th>Risk</th>
+        <th>Date</th>
+    </tr>
+
+    {% for scan in scans %}
+    <tr>
+        <td>{{ scan[1] }}</td>
+        <td>{{ scan[2] }}</td>
+        <td>{{ scan[3] }}</td>
+        <td>{{ scan[4] }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<br>
+<a href="/">⬅ Back</a>
+
+</body>
+</html>
